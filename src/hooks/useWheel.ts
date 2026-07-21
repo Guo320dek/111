@@ -3,7 +3,25 @@ import type { Dish } from '../data/dishes';
 import { dishes as dishPool } from '../data/dishes';
 import { pickWheelDishes, randomSpinTarget, pickWinner } from '../utils/random';
 
-export function useWheel() {
+/** Schedule ticks at progressively slowing intervals to simulate wheel clicks */
+function scheduleTicks(onTick: () => void) {
+  const tickTimings: number[] = [];
+  // Fast ticks early, slowing down
+  let t = 50;
+  for (let i = 0; i < 30; i++) {
+    tickTimings.push(t);
+    t += 20 + i * 6; // progressively slower
+    if (t > 3500) break;
+  }
+  const timers: ReturnType<typeof setTimeout>[] = [];
+  tickTimings.forEach((delay) => {
+    timers.push(setTimeout(onTick, delay));
+  });
+  // Cleanup
+  setTimeout(() => timers.forEach(clearTimeout), 4000);
+}
+
+export function useWheel(onTick?: () => void) {
   const [wheelDishes, setWheelDishes] = useState<Dish[]>(() =>
     pickWheelDishes(dishPool, 10)
   );
@@ -21,12 +39,14 @@ export function useWheel() {
     prevRotation.current = target;
     setRotation(target);
 
+    if (onTick) scheduleTicks(onTick);
+
     setTimeout(() => {
       setIsSpinning(false);
       const winner = pickWinner(wheelDishes, target);
       setSelected(winner);
     }, 4100);
-  }, [isSpinning, wheelDishes]);
+  }, [isSpinning, wheelDishes, onTick]);
 
   const reset = useCallback(() => {
     prevRotation.current = 0;

@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import type { Dish } from '../data/dishes';
 
 interface Props {
@@ -12,9 +12,20 @@ const COLORS = [
   '#8b2500', '#556b2f', '#a67c00', '#5c4033',
 ];
 
+function useResponsiveSize() {
+  const [size, setSize] = useState(() => Math.min(window.innerWidth * 0.8, 380));
+  useEffect(() => {
+    const handler = () => setSize(Math.min(window.innerWidth * 0.8, 380));
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
+  }, []);
+  return size;
+}
+
 export default function WheelCanvas({ dishes, rotation }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sliceAngle = 360 / dishes.length;
+  const size = useResponsiveSize();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -68,8 +79,8 @@ export default function WheelCanvas({ dishes, rotation }: Props) {
   return (
     <canvas
       ref={canvasRef}
-      width={380}
-      height={380}
+      width={size}
+      height={size}
       style={{
         transform: `rotate(${rotation}deg)`,
         transition: rotation === 0
