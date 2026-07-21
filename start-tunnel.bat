@@ -1,0 +1,6 @@
+@echo off
+echo Starting server...
+start "serve" /min cmd /c "npx serve dist -l 5188"
+timeout /t 3 /nobreak >nul
+echo Creating public tunnel...
+npx localtunnel --port 5188
