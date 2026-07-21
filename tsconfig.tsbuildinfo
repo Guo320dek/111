@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts"],"version":"5.6.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/emojirain.tsx","./src/components/fortunesign.tsx","./src/components/revealcard.tsx","./src/components/revealstage.tsx","./src/components/spinbutton.tsx","./src/components/transitionoverlay.tsx","./src/components/wheelcanvas.tsx","./src/components/wheelstage.tsx","./src/data/dishes.ts","./src/hooks/usesound.ts","./src/hooks/usewheel.ts","./src/utils/audio.ts","./src/utils/random.ts"],"version":"5.6.3"}
